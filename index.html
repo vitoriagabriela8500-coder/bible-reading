@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bible reading</title>
+<meta name="description" content="Leitura da Bíblia inteira em ordem cronológica, de 23 de dezembro de 2026 a 22 de dezembro de 2027, com ofensiva, congelamentos e anotações por dia.">
+<meta name="theme-color" content="#f3e9d7">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bible reading">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <!-- HOJE -->
+  <section id="tab-hoje" class="tab active" aria-label="Leitura de hoje">
+    <header class="hero">
+      <img src="icon.png" alt="Bíblia cor de ferrugem com “holy bible” em letra cursiva, sobre fundo bege" class="hero-img">
+      <h1>Bible reading</h1>
+      <p class="hero-sub">A Bíblia inteira em ordem cronológica<br>23 de dezembro de 2026 a 22 de dezembro de 2027</p>
+    </header>
+
+    <div class="card stats">
+      <div class="stat">
+        <span class="stat-num" id="streak-num">0</span>
+        <span class="stat-label">🔥 dias de ofensiva</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="freeze-num">2</span>
+        <span class="stat-label">❄️ congelamentos</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num" id="done-num">0</span>
+        <span class="stat-label">dias concluídos</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="progress-head">
+        <span>Progresso geral</span>
+        <span id="progress-text">0 de 1.189 capítulos · 0%</span>
+      </div>
+      <div class="progress" role="progressbar" aria-label="Progresso geral" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <div class="card" id="today-card"></div>
+
+    <div class="card freeze-card">
+      <h2>Congelar a ofensiva</h2>
+      <p>Se você perder um dia, um congelamento é usado automaticamente para proteger sua ofensiva. Você começa com 2 e ganha mais 1 a cada 7 dias de sequência.</p>
+      <button id="freeze-today" class="btn btn-soft" type="button">❄️ Congelar hoje</button>
+      <p class="hint" id="freeze-hint"></p>
+    </div>
+
+    <footer class="credit">
+      Ordem cronológica dos capítulos baseada no plano da Blue Letter Bible,
+      a mesma seguida pela <a href="https://novabible.app/reading-plans/chronological-bible-reading-plan" target="_blank" rel="noopener">Nova Bible</a>,
+      com os dias redistribuídos para 3 a 4 capítulos por dia.
+    </footer>
+  </section>
+
+  <!-- PLANO -->
+  <section id="tab-plano" class="tab" aria-label="Plano completo">
+    <header class="page-head">
+      <h1>Plano completo</h1>
+      <p>365 dias · 1.189 capítulos · 3 a 4 por dia</p>
+      <button id="go-today" class="btn btn-soft" type="button">Ir para hoje</button>
+    </header>
+    <div id="plan-list"></div>
+  </section>
+
+  <!-- NOTAS -->
+  <section id="tab-notas" class="tab" aria-label="Anotações">
+    <header class="page-head">
+      <h1>Anotações</h1>
+      <p>Toque em um dia do calendário para escrever sobre a leitura dele.</p>
+    </header>
+    <div class="card">
+      <div class="cal-nav">
+        <button id="cal-prev" class="btn btn-round" type="button" aria-label="Mês anterior">‹</button>
+        <h2 id="cal-title"></h2>
+        <button id="cal-next" class="btn btn-round" type="button" aria-label="Próximo mês">›</button>
+      </div>
+      <div class="cal-week" aria-hidden="true">
+        <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+      <p class="hint">Um pontinho indica que o dia já tem anotação.</p>
+    </div>
+    <div class="card" id="note-editor"></div>
+  </section>
+
+  <!-- BACKUP -->
+  <section id="tab-backup" class="tab" aria-label="Backup e sobre">
+    <header class="page-head">
+      <h1>Backup</h1>
+      <p>Suas marcações, ofensiva e anotações ficam salvas neste aparelho, no navegador. Guarde um backup de vez em quando, principalmente antes de trocar de celular ou limpar o navegador.</p>
+    </header>
+    <div class="card">
+      <h2>Exportar</h2>
+      <p>Baixa um arquivo com todos os seus dados.</p>
+      <button id="export-btn" class="btn" type="button">Baixar backup</button>
+    </div>
+    <div class="card">
+      <h2>Importar</h2>
+      <p>Restaura os dados de um arquivo de backup. Isso substitui os dados atuais deste aparelho.</p>
+      <label class="btn btn-soft file-label" for="import-file">Escolher arquivo de backup</label>
+      <input id="import-file" type="file" accept="application/json,.json" hidden>
+    </div>
+    <div class="card">
+      <h2>Instalar no celular</h2>
+      <p>No menu do navegador, toque em “Adicionar à tela inicial” (ou “Instalar app”). O Bible reading passa a abrir como um aplicativo, com o ícone da Bíblia ferrugem, e funciona sem internet.</p>
+    </div>
+    <div class="card danger">
+      <h2>Recomeçar</h2>
+      <p>Apaga marcações, anotações, ofensiva e congelamentos deste aparelho.</p>
+      <button id="reset-btn" class="btn btn-danger" type="button">Apagar todos os dados</button>
+    </div>
+    <footer class="credit">
+      Ordem cronológica dos capítulos baseada no plano da Blue Letter Bible,
+      a mesma seguida pela <a href="https://novabible.app/reading-plans/chronological-bible-reading-plan" target="_blank" rel="noopener">Nova Bible</a>,
+      com os dias redistribuídos para 3 a 4 capítulos por dia.
+    </footer>
+  </section>
+</main>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<nav id="tabbar" aria-label="Navegação principal">
+  <button type="button" data-tab="hoje" class="active">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M5.6 5.6l1.4 1.4M18.4 5.6 17 7M3 12h2M19 12h2"/><circle cx="12" cy="14" r="4"/><path d="M4 21h16"/></svg>
+    <span>Hoje</span>
+  </button>
+  <button type="button" data-tab="plano">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg>
+    <span>Plano</span>
+  </button>
+  <button type="button" data-tab="notas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h13v18H6z"/><path d="M6 3v18M10 8h6M10 12h6"/></svg>
+    <span>Notas</span>
+  </button>
+  <button type="button" data-tab="backup">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4z"/><path d="M3 4h18v4H3zM10 13h4"/></svg>
+    <span>Backup</span>
+  </button>
+</nav>
+
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
